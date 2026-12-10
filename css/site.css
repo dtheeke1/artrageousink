@@ -613,3 +613,15 @@ html,body{background:#0a0807;color:var(--ink)}
   .steps li::before{font-size:1.6rem}
   .ac-note{border-color:#999;outline:none}
 }
+
+/* reel: drifts left by itself, no scroll-trapping; all cards line up so every artist name shows */
+.reel.drift .reel-viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.reel.drift .reel-viewport::-webkit-scrollbar{display:none}
+.reel.drift.dragging .reel-viewport{cursor:grabbing}
+.reel.drift.dragging .tile{pointer-events:none}
+.reel.drift .reel-track{padding-bottom:clamp(50px,6vw,80px)}
+.reel.drift .reel-card:nth-child(even){margin-top:0}
+.reel.drift .reel-card,.reel.drift .reel-end{scroll-snap-align:none}
+.reel.drift .reel-end{align-self:flex-start}
+.reel.drift .reel-progress{display:none}
+.reel.drift .swipe-hint{display:none}
