@@ -274,6 +274,12 @@
     window.addEventListener('pageshow', function (e) { if (e.persisted) { curtain.classList.remove('in', 'cover'); curtain.classList.add('out'); } });
   }
 
+  /* ---------- portfolio frames: blurred copy of each photo fills the space around it ---------- */
+  document.querySelectorAll('.grid .tile img').forEach(function (im) {
+    var set = function () { var u = im.currentSrc || im.src; if (u) im.closest('.tile').style.setProperty('--bg', 'url("' + u + '")'); };
+    if (im.complete && (im.currentSrc || im.src)) set(); im.addEventListener('load', set);
+  });
+
   /* ---------- auto-drifting reel (home "Straight from the chair") ---------- */
   // a plain slideshow: slides left forever, nothing to click, never pauses for the mouse
   document.querySelectorAll('.reel').forEach(function (r) {
