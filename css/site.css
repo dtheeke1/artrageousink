@@ -614,13 +614,16 @@ html,body{background:#0a0807;color:var(--ink)}
   .ac-note{border-color:#999;outline:none}
 }
 
-/* reel: a plain slideshow that drifts left by itself; whole photo shows inside its frame, nothing clickable */
+/* reel: a plain slideshow that drifts left by itself. Every frame is the same size; the whole photo fits inside it,
+   with a blurred, darkened copy of the same photo filling any space around it. Nothing clickable. */
+.reel{--rbox:clamp(260px,27vw,400px)}
 .reel.drift .reel-viewport{overflow:hidden}
 .reel.drift.still .reel-viewport{overflow-x:auto;scrollbar-width:none}
 .reel.drift .reel-track{padding-bottom:clamp(50px,6vw,80px);will-change:transform;align-items:flex-start}
-.reel.drift .reel-card,.reel.drift .reel-card:nth-child(even){margin-top:0;width:auto}
-.reel.drift .reel-card .tile{display:block;cursor:default;line-height:0;background:#0a0807}
-.reel.drift .reel-card .tile img{height:clamp(300px,32vw,460px);width:auto;max-width:none;aspect-ratio:auto;object-fit:contain;transform:none!important}
-.reel.drift .reel-card figcaption{min-width:0}
-.reel.drift .reel-end{width:clamp(250px,26vw,370px);aspect-ratio:auto;height:calc(clamp(300px,32vw,460px) + 6px);align-self:flex-start}
+.reel.drift .reel-card,.reel.drift .reel-card:nth-child(even){margin-top:0;width:var(--rbox)}
+.reel.drift .reel-card .tile{display:block;width:var(--rbox);height:var(--rbox);cursor:default;background:#0a0807;overflow:hidden;position:relative}
+.reel.drift .reel-card .tile::before{content:"";position:absolute;inset:-30px;background:var(--bg) center/cover no-repeat;filter:blur(22px) brightness(.45);z-index:0}
+.reel.drift .reel-card .tile picture{position:absolute;inset:0;z-index:1;display:block}
+.reel.drift .reel-card .tile img{width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:contain;transform:none!important}
+.reel.drift .reel-end{width:var(--rbox);height:calc(var(--rbox) + 6px);aspect-ratio:auto;align-self:flex-start}
 .reel.drift .reel-progress,.reel.drift .swipe-hint{display:none}
