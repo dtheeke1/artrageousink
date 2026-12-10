@@ -576,3 +576,13 @@ html,body{background:#0a0807;color:var(--ink)}
 .hero-bg .veil{position:absolute;inset:0;z-index:2;background:#0a0807;opacity:0;pointer-events:none}
 .anim:not(.no-loader) .hero-bg .veil{opacity:1}
 .anim:not(.no-loader) .hero-logo{clip-path:inset(0 100% 0 0)}
+
+/* hero: film plays once, music with a sound button */
+.hero-bg video,.hero-bg picture{transition:opacity 2.5s ease}
+.hero.film-done .hero-bg video,.hero.film-done .hero-bg picture{opacity:0}
+.sound-btn{margin-top:clamp(18px,3vh,30px);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--gold);border-radius:999px;background:rgba(10,8,7,.55);color:var(--gold-hi);font:700 .78rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:background .3s}
+.sound-btn:hover{background:rgba(200,148,58,.18)}
+.sound-btn svg{width:20px;height:20px}
+.sound-btn .ic-on,.sound-btn[aria-pressed="true"] .ic-off{display:none}
+.sound-btn[aria-pressed="true"] .ic-on{display:block}
+.sound-btn.gone{opacity:0!important;pointer-events:none;transition:opacity .8s ease}

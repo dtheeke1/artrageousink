@@ -77,6 +77,56 @@
     lab();
   }
 
+  /* ---------- hero: film plays once, music fades with it ---------- */
+  var heroEl = document.querySelector('.hero'), music = document.querySelector('.hero-music'), sb = document.querySelector('.sound-btn');
+  if (hv && heroEl && !reduce) {
+    var FADE = 2.5, ended = false, actx = null, gain = null;
+    var wantSound = store.get('ai-sound') !== 'off';
+    function ensureGraph() {
+      if (actx || !music) return;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        actx = new AC(); gain = actx.createGain(); gain.gain.value = 0;
+        actx.createMediaElementSource(music).connect(gain); gain.connect(actx.destination);
+      } catch (e) { actx = null; }
+    }
+    function ramp(to, secs) {
+      if (gain) { var t = actx.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(to, t + secs); }
+      else if (music) music.volume = to;
+    }
+    function setBtn(on) { if (!sb) return; sb.setAttribute('aria-pressed', on ? 'true' : 'false'); sb.querySelector('.lbl').textContent = on ? 'Sound off' : 'Sound on'; }
+    function startMusic(fromClick) {
+      if (!music || ended) return Promise.reject();
+      ensureGraph();
+      var ready = actx && actx.state !== 'running' ? Promise.race([actx.resume(), new Promise(function (r) { setTimeout(r, 400); })]) : Promise.resolve();
+      return Promise.resolve(ready).then(function () {
+        if (actx && actx.state !== 'running') throw new Error('blocked');
+        try { music.currentTime = Math.min(hv.currentTime || 0, (music.duration || 999) - .1); } catch (e) {}
+        return music.play();
+      }).then(function () { ramp(1, fromClick ? .6 : 1.2); setBtn(true); }, function (e) { music.pause(); setBtn(false); throw e; });
+    }
+    function stopMusic() { if (!music) return; ramp(0, .4); setTimeout(function () { music.pause(); }, 450); setBtn(false); }
+    function endFilm() {
+      if (ended) return; ended = true;
+      heroEl.classList.add('film-done');
+      if (music && !music.paused) { ramp(0, FADE); setTimeout(function () { music.pause(); }, FADE * 1000 + 100); }
+      if (sb) sb.classList.add('gone');
+    }
+    hv.addEventListener('timeupdate', function () { if (hv.duration && hv.currentTime >= hv.duration - FADE) endFilm(); });
+    hv.addEventListener('ended', endFilm);
+    if (music && sb) {
+      sb.hidden = false; setBtn(false);
+      sb.addEventListener('click', function () {
+        if (music.paused) { wantSound = true; store.set('ai-sound', 'on'); startMusic(true).catch(function () {}); }
+        else { wantSound = false; store.set('ai-sound', 'off'); stopMusic(); }
+      });
+      // try sound right away; most browsers block it until a tap, which is fine: the button stays
+      var tryAuto = function () { if (wantSound && music.paused && !ended) startMusic(false).catch(function () { setBtn(false); }); };
+      if (!hv.paused) tryAuto(); else hv.addEventListener('playing', tryAuto, { once: true });
+    }
+    window.__heroRestart = function () { try { hv.currentTime = 0; } catch (e) {} if (music && !music.paused) { try { music.currentTime = 0; } catch (e) {} } };
+  }
+
   /* ---------- fit the hero wordmark to the screen width ---------- */
   var mega = document.querySelector('.hero .mega');
   function fit() {
@@ -224,7 +274,7 @@
   var hero = document.querySelector('.hero'), veil = document.querySelector('.hero-bg .veil');
   var intro = G.timeline({ paused: true });
   if (document.querySelector('.hero-logo')) {
-    intro.from('.hero-sub, .hero .actions, .hero .live, .hero .scroll-cue', { y: 18, autoAlpha: 0, duration: 1, stagger: .12, ease: 'power2.out' });
+    intro.from('.hero-sub, .hero .actions, .hero .sound-btn, .hero .live, .hero .scroll-cue', { y: 18, autoAlpha: 0, duration: 1, stagger: .12, ease: 'power2.out' });
   }
   var first = veil && !store.get('ai-seen') && !root.classList.contains('no-loader');
   if (first) {
@@ -244,6 +294,7 @@
     });
     var drawn = new Promise(function (res) { draw.eventCallback('onComplete', res); });
     Promise.all([ready, drawn]).then(function () {
+      if (window.__heroRestart) window.__heroRestart();
       G.timeline()
         .to(veil, { opacity: 0, duration: 2.2, ease: 'sine.inOut' }, 0)
         .to('.hero-bg video, .hero-bg img', { scale: 1, duration: 3.2, ease: 'power2.out' }, 0)
