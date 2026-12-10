@@ -635,5 +635,5 @@ html,body{background:#0a0807;color:var(--ink)}
 .grid .tile::before{content:"";position:absolute;inset:-30px;background:var(--bg) center/cover no-repeat;filter:blur(22px) brightness(.45);z-index:0}
 .grid .tile picture{position:absolute;inset:0;z-index:1;display:block}
 .grid .tile img{width:100%;height:100%;object-fit:contain}
-@media (max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid .tile{margin:0}}
+/* 16 per artist: 4 across, or 2 across on small screens, so the last row is always full */
+@media (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid .tile{margin:0}}
