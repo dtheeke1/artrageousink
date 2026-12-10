@@ -200,7 +200,8 @@
     document.addEventListener('click', function (e) {
       var t = e.target.closest('.tile[data-full]'); if (!t) return;
       var scope = t.closest('[data-gallery]') || document;
-      list = [].slice.call(scope.querySelectorAll('.tile[data-full]')).filter(function (x) { return !x.hidden; });
+      list = [].slice.call(scope.querySelectorAll('.tile[data-full]')).filter(function (x) { return !x.hidden && !x.closest('[data-clone]'); });
+      if (t.closest('[data-clone]')) t = list[+t.closest('[data-clone]').getAttribute('data-clone')] || list[0];
       opener = t; show(list.indexOf(t)); lb.showModal(); if (lenis) lenis.stop();
     });
     lb.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1); });
@@ -274,10 +275,55 @@
     window.addEventListener('pageshow', function (e) { if (e.persisted) { curtain.classList.remove('in', 'cover'); curtain.classList.add('out'); } });
   }
 
+  /* ---------- auto-drifting reel (home "Straight from the chair") ---------- */
+  document.querySelectorAll('.reel').forEach(function (r) {
+    var vp = r.querySelector('.reel-viewport'), track = r.querySelector('.reel-track');
+    if (!vp || !track) return;
+    r.classList.add('drift');
+    var items = [].slice.call(track.children);
+    // second copy so the strip can loop forever
+    items.forEach(function (el, k) {
+      var c = el.cloneNode(true); c.setAttribute('data-clone', el.classList.contains('reel-card') ? items.filter(function (x) { return x.classList.contains('reel-card'); }).indexOf(el) : 0);
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('a,button').forEach(function (b) { b.setAttribute('tabindex', '-1'); });
+      track.appendChild(c);
+    });
+    var setW = 0, pos = 0, last = 0, paused = 0, hover = false, visible = false, SPEED = 38; // px per second
+    var measure = function () { var first = track.children[items.length]; setW = first ? first.offsetLeft - track.children[0].offsetLeft : 0; };
+    measure(); window.addEventListener('resize', measure);
+    var wrap = function () { if (setW > 0) { if (vp.scrollLeft >= setW) vp.scrollLeft -= setW; else if (vp.scrollLeft <= 0 && pos < 0) vp.scrollLeft += setW; } };
+    var hold = function (ms) { paused = Math.max(paused, performance.now() + ms); };
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: .05 }).observe(vp); else visible = true;
+    vp.addEventListener('mouseenter', function () { hover = true; });
+    vp.addEventListener('mouseleave', function () { hover = false; hold(400); });
+    vp.addEventListener('touchstart', function () { hold(3500); }, { passive: true });
+    vp.addEventListener('touchmove', function () { hold(3500); }, { passive: true });
+    vp.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) hold(2500); }, { passive: true });
+    vp.addEventListener('focusin', function () { hover = true; });
+    vp.addEventListener('focusout', function () { hover = false; });
+    // drag with a mouse
+    var drag = null, moved = false;
+    vp.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button) return; drag = { x: e.clientX, s: vp.scrollLeft }; moved = false; });
+    window.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 5) moved = true; if (moved) { vp.scrollLeft = drag.s - dx; wrap(); r.classList.add('dragging'); } });
+    window.addEventListener('pointerup', function () { if (drag) { drag = null; hold(1500); setTimeout(function () { r.classList.remove('dragging'); }, 0); } });
+    vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    vp.addEventListener('scroll', function () { if (performance.now() < paused || hover) { pos = vp.scrollLeft; wrap(); } }, { passive: true });
+    if (reduce) return;
+    var lbx = document.getElementById('lightbox');
+    var tick = function (now) {
+      var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+      if (visible && !hover && !drag && now > paused && !document.hidden && !(lbx && lbx.open) && setW > 0) {
+        pos += SPEED * dt; if (pos >= setW) pos -= setW;
+        vp.scrollLeft = pos;
+      } else { pos = vp.scrollLeft; }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+
   /* ---------- motion ---------- */
   if (!motion) {
     document.querySelectorAll('.marquee').forEach(function (mq) { if (!reduce) mq.classList.add('css'); });
-    document.querySelectorAll('.reel').forEach(function (r) { r.classList.add('swipe'); });
     var ld = document.querySelector('.loader'); if (ld) ld.remove();
     return;
   }
@@ -339,21 +385,7 @@
     });
   });
 
-  // horizontal reel: pinned on wide screens, swipe on small ones
-  var mmq = G.matchMedia();
-  mmq.add('(min-width: 901px)', function () {
-    document.querySelectorAll('.reel').forEach(function (r) {
-      var track = r.querySelector('.reel-track'), prog = r.querySelector('.reel-progress i');
-      var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
-      var tw = G.to(track, { x: function () { return -dist(); }, ease: 'none',
-        scrollTrigger: { trigger: r, start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: .8, invalidateOnRefresh: true, anticipatePin: 1,
-          onUpdate: function (s) { if (prog) prog.style.transform = 'scaleX(' + s.progress + ')'; } } });
-      r.querySelectorAll('.reel-card img').forEach(function (im) {
-        G.fromTo(im, { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: im, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } });
-      });
-    });
-  });
-  mmq.add('(max-width: 900px)', function () { document.querySelectorAll('.reel').forEach(function (r) { r.classList.add('swipe'); }); return function () { document.querySelectorAll('.reel').forEach(function (r) { r.classList.remove('swipe'); }); }; });
+  // horizontal reel: drifts left on its own; never pins, so page scrolling carries on past it (see autoReel below)
 
   // big line reveals
   document.querySelectorAll('.line-mask > span').forEach(function (s) {
