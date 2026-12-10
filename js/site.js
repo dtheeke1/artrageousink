@@ -259,7 +259,8 @@
   // hero: the film frame tilts up into place as you scroll
   if (document.querySelector('.hero-bg')) {
     G.to('.hero-bg', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    G.to('.hero-logo', { yPercent: -20, autoAlpha: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    // animates the logo image, not its wrapper, so it never fights the fade-in and always comes back at the top
+    G.fromTo('.hero-logo img', { yPercent: 0, opacity: 1 }, { yPercent: -20, opacity: .2, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
   // marquee with scroll-velocity boost
