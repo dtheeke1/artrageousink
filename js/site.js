@@ -201,7 +201,6 @@
       var t = e.target.closest('.tile[data-full]'); if (!t) return;
       var scope = t.closest('[data-gallery]') || document;
       list = [].slice.call(scope.querySelectorAll('.tile[data-full]')).filter(function (x) { return !x.hidden && !x.closest('[data-clone]'); });
-      if (t.closest('[data-clone]')) t = list[+t.closest('[data-clone]').getAttribute('data-clone')] || list[0];
       opener = t; show(list.indexOf(t)); lb.showModal(); if (lenis) lenis.stop();
     });
     lb.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1); });
@@ -276,47 +275,30 @@
   }
 
   /* ---------- auto-drifting reel (home "Straight from the chair") ---------- */
+  // a plain slideshow: slides left forever, nothing to click, never pauses for the mouse
   document.querySelectorAll('.reel').forEach(function (r) {
     var vp = r.querySelector('.reel-viewport'), track = r.querySelector('.reel-track');
     if (!vp || !track) return;
     r.classList.add('drift');
+    if (reduce) { r.classList.add('still'); return; }
     var items = [].slice.call(track.children);
-    // second copy so the strip can loop forever
-    items.forEach(function (el, k) {
-      var c = el.cloneNode(true); c.setAttribute('data-clone', el.classList.contains('reel-card') ? items.filter(function (x) { return x.classList.contains('reel-card'); }).indexOf(el) : 0);
-      c.setAttribute('aria-hidden', 'true');
-      c.querySelectorAll('a,button').forEach(function (b) { b.setAttribute('tabindex', '-1'); });
+    items.forEach(function (el) {
+      var c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('a').forEach(function (b) { b.setAttribute('tabindex', '-1'); });
       track.appendChild(c);
     });
-    var setW = 0, pos = 0, last = 0, paused = 0, hover = false, visible = false, SPEED = 38; // px per second
+    var setW = 0, pos = 0, last = 0, visible = false, SPEED = 38; // px per second
     var measure = function () { var first = track.children[items.length]; setW = first ? first.offsetLeft - track.children[0].offsetLeft : 0; };
     measure(); window.addEventListener('resize', measure);
-    var wrap = function () { if (setW > 0) { if (vp.scrollLeft >= setW) vp.scrollLeft -= setW; else if (vp.scrollLeft <= 0 && pos < 0) vp.scrollLeft += setW; } };
-    var hold = function (ms) { paused = Math.max(paused, performance.now() + ms); };
+    track.querySelectorAll('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', measure); });
     // starts as soon as any part of the section (the Recent Work banner) is on screen
     if (window.IntersectionObserver) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(r); else visible = true;
-    // pause only when the mouse is actually being moved over the photos, not when the page scrolls under a still pointer
-    vp.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && (e.movementX || e.movementY)) hold(1200); });
-    vp.addEventListener('touchstart', function () { hold(3500); }, { passive: true });
-    vp.addEventListener('touchmove', function () { hold(3500); }, { passive: true });
-    vp.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) hold(2500); }, { passive: true });
-    vp.addEventListener('focusin', function () { hover = true; });
-    vp.addEventListener('focusout', function () { hover = false; });
-    // drag with a mouse
-    var drag = null, moved = false;
-    vp.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button) return; drag = { x: e.clientX, s: vp.scrollLeft }; moved = false; });
-    window.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 5) moved = true; if (moved) { vp.scrollLeft = drag.s - dx; wrap(); r.classList.add('dragging'); } });
-    window.addEventListener('pointerup', function () { if (drag) { drag = null; hold(1500); setTimeout(function () { r.classList.remove('dragging'); }, 0); } });
-    vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-    vp.addEventListener('scroll', function () { if (performance.now() < paused || hover) { pos = vp.scrollLeft; wrap(); } }, { passive: true });
-    if (reduce) return;
-    var lbx = document.getElementById('lightbox');
     var tick = function (now) {
       var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
-      if (visible && !hover && !drag && now > paused && !document.hidden && !(lbx && lbx.open) && setW > 0) {
+      if (visible && !document.hidden && setW > 0) {
         pos += SPEED * dt; if (pos >= setW) pos -= setW;
-        vp.scrollLeft = pos;
-      } else { pos = vp.scrollLeft; }
+        track.style.transform = 'translate3d(' + (-pos) + 'px,0,0)';
+      }
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
