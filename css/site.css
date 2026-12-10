@@ -586,3 +586,30 @@ html,body{background:#0a0807;color:var(--ink)}
 .sound-btn .ic-on,.sound-btn[aria-pressed="true"] .ic-off{display:none}
 .sound-btn[aria-pressed="true"] .ic-on{display:block}
 .sound-btn.gone{opacity:0!important;pointer-events:none;transition:opacity .8s ease}
+
+/* artist aftercare (each artist's own instructions) */
+.aftercare-sec .ac-lede{color:var(--dim);margin:14px 0 22px;max-width:36ch}
+.ac-tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.ac-tab{min-height:44px;padding:0 18px;border:1.5px solid var(--gold);background:transparent;color:var(--gold-hi);font:700 .8rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.ac-tab[aria-selected="true"]{background:var(--foil);background-size:200% 100%;color:#1a1206;border-color:transparent}
+.ac-print{margin-top:4px}
+.ac-body .steps h3{font-size:1.12rem}
+.ac-note{margin-top:26px;padding:22px 24px;border:1.5px solid rgba(200,148,58,.45);outline:1px solid rgba(179,18,31,.6);outline-offset:4px;color:var(--dim)}
+.ac-note p{margin:0 0 12px}.ac-note p:last-child{margin:0}
+.ac-note a{color:var(--gold-hi)}
+.ac-policy{font-size:.9rem;opacity:.85}
+.ac-print-head,.ac-print-title{display:none}
+@media print{
+  body{background:#fff!important;color:#000!important}
+  body>*:not(main),main>*:not(.aftercare-sec),.cursor,.grain,.nav,.mob-bar,.ac-tabs,.ac-print,.aftercare-sec .stick .tag{display:none!important}
+  .aftercare-sec{background:#fff!important;padding:0!important}
+  .aftercare-sec .process{display:block}
+  .aftercare-sec *{color:#000!important;opacity:1!important;transform:none!important;clip-path:none!important}
+  .ac-panel[hidden]{display:block!important}
+  .ac-panel+.ac-panel{break-before:page}
+  .ac-print-head,.ac-print-title{display:block;font-weight:700;margin:0 0 8px}
+  .ac-print-title{font-size:1.2rem;text-transform:uppercase;margin-top:10px}
+  .steps li{padding:8px 0;border-color:#999!important;grid-template-columns:40px 1fr}
+  .steps li::before{font-size:1.6rem}
+  .ac-note{border-color:#999;outline:none}
+}

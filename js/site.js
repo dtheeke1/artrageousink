@@ -77,6 +77,19 @@
     lab();
   }
 
+
+  /* ---------- artist aftercare tabs ---------- */
+  document.querySelectorAll('.ac-tabs').forEach(function (bar) {
+    var tabs = [].slice.call(bar.querySelectorAll('.ac-tab'));
+    function pick(t) {
+      tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); var p = document.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = !on; });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); } });
+    });
+  });
+
   /* ---------- hero: film plays once, music fades with it ---------- */
   var heroEl = document.querySelector('.hero'), music = document.querySelector('.hero-music'), sb = document.querySelector('.sound-btn');
   if (hv && heroEl && !reduce) {
