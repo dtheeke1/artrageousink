@@ -637,3 +637,8 @@ html,body{background:#0a0807;color:var(--ink)}
 .grid .tile img{width:100%;height:100%;object-fit:contain}
 /* 16 per artist: 4 across, or 2 across on small screens, so the last row is always full */
 @media (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid .tile{margin:0}}
+
+/* artist-card hover preview: the 4 photos always stay inside the frame, whatever their shape */
+.card .peek{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));overflow:hidden}
+.card .peek img{min-width:0;min-height:0;display:block}
+.card .pin{overflow:hidden}
