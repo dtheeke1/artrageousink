@@ -293,9 +293,10 @@
     measure(); window.addEventListener('resize', measure);
     var wrap = function () { if (setW > 0) { if (vp.scrollLeft >= setW) vp.scrollLeft -= setW; else if (vp.scrollLeft <= 0 && pos < 0) vp.scrollLeft += setW; } };
     var hold = function (ms) { paused = Math.max(paused, performance.now() + ms); };
-    if (window.IntersectionObserver) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: .05 }).observe(vp); else visible = true;
-    vp.addEventListener('mouseenter', function () { hover = true; });
-    vp.addEventListener('mouseleave', function () { hover = false; hold(400); });
+    // starts as soon as any part of the section (the Recent Work banner) is on screen
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(r); else visible = true;
+    // pause only when the mouse is actually being moved over the photos, not when the page scrolls under a still pointer
+    vp.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && (e.movementX || e.movementY)) hold(1200); });
     vp.addEventListener('touchstart', function () { hold(3500); }, { passive: true });
     vp.addEventListener('touchmove', function () { hold(3500); }, { passive: true });
     vp.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) hold(2500); }, { passive: true });
