@@ -627,3 +627,13 @@ html,body{background:#0a0807;color:var(--ink)}
 .reel.drift .reel-card .tile img{width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:contain;transform:none!important}
 .reel.drift .reel-end{width:var(--rbox);height:calc(var(--rbox) + 6px);aspect-ratio:auto;align-self:flex-start}
 .reel.drift .reel-progress,.reel.drift .swipe-hint{display:none}
+
+/* portfolios: every frame the same size (square); the whole photo fits inside, with a blurred copy of it filling any leftover space */
+.grid{columns:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid .tile{margin:0;aspect-ratio:1/1;height:auto;background:#0a0807;overflow:hidden;position:relative}
+.grid .tile[hidden]{display:none}
+.grid .tile::before{content:"";position:absolute;inset:-30px;background:var(--bg) center/cover no-repeat;filter:blur(22px) brightness(.45);z-index:0}
+.grid .tile picture{position:absolute;inset:0;z-index:1;display:block}
+.grid .tile img{width:100%;height:100%;object-fit:contain}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid .tile{margin:0}}
