@@ -1,0 +1,8 @@
+# Mac clutter
+.DS_Store
+
+# Source files kept on David's Mac only (full music track etc.)
+_music-source/
+
+# Local Claude settings
+.claude/settings.local.json
