@@ -18,6 +18,10 @@ Every design and content decision David has made for the site. Newest changes go
 - 2026-12-10: About page stats list (1995 / 19 years / 1986 / 4 artists) removed. It repeated the story, and the "Eric's first year tattooing" line felt off. Home page stats row stays.
 - Intro button reads "Our story →".
 
+## Hiring
+
+- 2026-12-17: Added `join-us.html` ("Now hiring"): David is hiring a full-time artist (2+ years, part-time and guest spots possible). Linked as "Hiring" in the main nav, "Now hiring" in the mobile menu and footer. No pay, split or supply details on the page. Remove or hide the nav link once the chair is filled.
+
 ## Home page
 
 - Hero: full-screen black-and-white shop film (grade baked into the file). Logo draws itself on black, black dissolves into the film. No pause button.
