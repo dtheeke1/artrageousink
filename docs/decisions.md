@@ -25,10 +25,10 @@ Every design and content decision David has made for the site. Newest changes go
 ## Home page
 
 - Hero: full-screen black-and-white shop film (grade baked into the file). Logo draws itself on black, black dissolves into the film. No pause button.
-- 2026-12-26: The opening shop shot is David's own black-and-white storefront photo, used for both the poster image and the first second of the film (tinted to match the rest of the film). The camera moves in on the shop for about 4 seconds, holds, then dissolves slowly (1.2 s) into the film. The move is baked into the film, so the page adds no zoom of its own.
+- 2026-12-26: The opening shop shot is David's own black-and-white storefront photo, used for both the poster image and the first second of the film (tinted to match the rest of the film). It opens wide on the whole building and the sky, pushes in slowly for about 6 seconds, holds, then dissolves (1.2 s) into the film. The push is baked into the film, so the page adds no zoom of its own. There are three cuts of the film so the whole building shows on every screen: `studio-loop.mp4` (computer), `-tablet`, `-phone`. The sky above the photo is built from the clouds in the same photo.
 - Hero logo group sits slightly above center (optical center). It must never disappear.
 - Film plays ONCE, then fades to black; the music fades out with it.
-- Hero music: "Sport Rock Energetic Intro" by AudioERA (Pixabay License, no credit required). `media/hero-music.mp3` = first 22.2 s with a fade-out, stretched to 27 s on 2026-12-26 by repeating two bars so it still ends with the longer film. "Sound on" gold pill under the hero buttons (browsers block sound until a tap). The full original track is kept on David's Mac in `_music-source/`, not in the repo.
+- Hero music: "Sport Rock Energetic Intro" by AudioERA (Pixabay License, no credit required). `media/hero-music.mp3` = first 22.2 s with a fade-out, stretched to 29.3 s on 2026-12-26 by repeating three bars so it still ends with the longer film. "Sound on" gold pill under the hero buttons (browsers block sound until a tap). The full original track is kept on David's Mac in `_music-source/`, not in the repo.
 - "Straight from the chair" reel: plain non-stop slideshow drifting left in a loop (~38 px/s), starting when the section is on screen. No scroll-trapping, no pausing for the mouse, not clickable. Artist name under every card.
 
 ## Photos and portfolios
