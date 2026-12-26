@@ -331,7 +331,6 @@
     var vid = document.querySelector('.hero-bg video');
     G.set('.hero-logo', { clipPath: 'inset(0 100% 0 0)' });
     G.set(veil, { opacity: 1 });
-    G.set('.hero-bg video, .hero-bg img', { scale: 1.08 });
     var draw = G.timeline();
     draw.to('.hero-logo', { clipPath: 'inset(0 0% 0 0)', duration: 1.5, ease: 'power2.inOut' });
     var ready = new Promise(function (res) {
@@ -345,7 +344,6 @@
       if (window.__heroRestart) window.__heroRestart();
       G.timeline()
         .to(veil, { opacity: 0, duration: 2.2, ease: 'sine.inOut' }, 0)
-        .to('.hero-bg video, .hero-bg img', { scale: 1, duration: 3.2, ease: 'power2.out' }, 0)
         .add(function () { intro.play(); }, .9)
         .add(function () { veil.remove(); root.classList.add('no-loader'); G.set('.hero-logo', { clearProps: 'clipPath' }); });
     });
