@@ -25,6 +25,7 @@ Every design and content decision David has made for the site. Newest changes go
 ## Home page
 
 - Hero: full-screen black-and-white shop film (grade baked into the file). Logo draws itself on black, black dissolves into the film. No pause button.
+- 2026-12-26: The opening shop shot is David's own black-and-white storefront photo, used for both the poster image and the first second of the film (tinted to match the rest of the film).
 - Hero logo group sits slightly above center (optical center). It must never disappear.
 - Film plays ONCE, then fades to black; the music fades out with it.
 - Hero music: "Sport Rock Energetic Intro" by AudioERA (Pixabay License, no credit required). `media/hero-music.mp3` = first 22.2 s with a fade-out. "Sound on" gold pill under the hero buttons (browsers block sound until a tap). The full original track is kept on David's Mac in `_music-source/`, not in the repo.
