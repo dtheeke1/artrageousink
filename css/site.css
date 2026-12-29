@@ -339,6 +339,7 @@ p{margin:0 0 1em}
 .foot .mark img{height:auto;width:min(320px,80%)}
 .foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgba(200,148,58,.25);margin-top:44px;padding-top:22px;font-size:.85rem}
 .foot-base a{display:inline-block;padding:8px 0;color:var(--dim);text-decoration:none}
+.foot-by{margin:14px 0 0;font-size:.85rem}
 @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
 

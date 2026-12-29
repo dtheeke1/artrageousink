@@ -47,6 +47,7 @@ Every design and content decision David has made for the site. Newest changes go
 - David's aftercare is a verbatim copy of his standalone artist page (dtheeke1.github.io), both Traditional / Wet Heal tabs, inside a walled-off `.dt-ac` wrapper with its own CSS, tab script and print layout. Never reword or restyle it. If his artist page changes, re-copy it.
 - Rob, Eric and Steve show the shop's general aftercare, labeled as general, until their own instructions arrive.
 - One QR code per artist points to that artist's page.
+- Every page ends with "Website by Artrageous Web Designs" in small print (David, Dec 28, 2026). Plain text until artrageouswebdesigns.com is online, then make it a link.
 
 ## Rejected (don't bring back)
 
